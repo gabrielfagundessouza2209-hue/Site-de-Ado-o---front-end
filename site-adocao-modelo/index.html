@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Adote um Amigo</title>
+    <link rel="stylesheet" href="estilo.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- TODO 1: cabeçalho (header) com o nome do site e o menu (nav) -->
+    <header>
+      <h1>Adote um Amigo</h1>
+      <nav aria-label="Menu principal">
+        <ul>
+          <li><a href="#destaque">Início</a></li>
+          <li><a href="#caes">Cães para Adoção</a></li>
+          <li><a href="#adocao">Quero Adotar</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Todo o conteúdo principal fica dentro de <main> -->
+    <main>
+      <!-- TODO 2: chamada principal (section com class="destaque") -->
+      <section id="destaque" class="destaque">
+        <h2>Encontre seu novo melhor amigo</h2>
+        <p>
+          Dê um lar cheio de carinho para um cãozinho resgatado. Conheça os
+          animais disponíveis e mude uma vida hoje mesmo.
+        </p>
+        <a href="#caes" class="botao">Ver cães disponíveis</a>
+      </section>
+
+      <!-- TODO 3: seção dos cães, com filtro, mensagem de status e lista -->
+      <section id="caes">
+        <h2>Cães para Adoção</h2>
+
+        <div class="filtros">
+          <label for="filtro-porte">Filtrar por porte:</label>
+          <select id="filtro-porte" name="porte">
+            <option value="todos">Todos os portes</option>
+            <option value="pequeno">Pequeno</option>
+            <option value="medio">Médio</option>
+            <option value="grande">Grande</option>
+          </select>
+        </div>
+
+        <p id="mensagem-status" role="status" aria-live="polite">
+          Exibindo todos os cães disponíveis.
+        </p>
+
+        <ul id="lista-caes" class="lista-caes">
+          <!-- Os cartões dos cães serão inseridos aqui via JavaScript -->
+        </ul>
+      </section>
+
+      <!-- TODO 4: <template> do cartão de um cão -->
+      <template id="template-cao">
+        <li class="cartao-cao">
+          <img src="" alt="" class="cao-foto" />
+          <div class="cao-info">
+            <h3 class="cao-nome"></h3>
+            <p class="cao-detalhes">
+              <span class="cao-idade"></span> • <span class="cao-porte"></span>
+            </p>
+            <p class="cao-descricao"></p>
+            <button type="button" class="btn-selecionar">Quero adotar</button>
+          </div>
+        </li>
+      </template>
+
+      <!-- TODO 5: seção com o formulário de adoção -->
+      <section id="adocao">
+        <h2>Formulário de Adoção</h2>
+        <p>
+          Preencha seus dados abaixo e entraremos em contato para agendar uma
+          visita.
+        </p>
+
+        <form id="form-adocao">
+          <div>
+            <label for="nome">Seu nome completo:</label>
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              required
+              placeholder="Ex: Maria Silva"
+            />
+          </div>
+
+          <div>
+            <label for="email">Seu e-mail:</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              placeholder="Ex: maria@email.com"
+            />
+          </div>
+
+          <div>
+            <label for="telefone">Telefone / WhatsApp:</label>
+            <input
+              type="tel"
+              id="telefone"
+              name="telefone"
+              required
+              placeholder="(31) 99999-9999"
+            />
+          </div>
+
+          <div>
+            <label for="cao-escolhido">Cão de interesse:</label>
+            <input
+              type="text"
+              id="cao-escolhido"
+              name="caoEscolhido"
+              required
+              placeholder="Nome do cãozinho"
+            />
+          </div>
+
+          <div>
+            <label for="mensagem">Por que você quer adotar?</label>
+            <textarea
+              id="mensagem"
+              name="mensagem"
+              rows="4"
+              required
+              placeholder="Conte um pouco sobre sua rotina e o espaço da sua casa..."
+            ></textarea>
+          </div>
+
+          <button type="submit">Enviar pedido de adoção</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- TODO 6: rodapé (footer) -->
+    <footer>
+      <p>&copy; 2026 Adote um Amigo — Todos os direitos reservados.</p>
+      <p>Contato: contato@adoteumamigo.org.br</p>
+    </footer>
+  </body>
+</html>
